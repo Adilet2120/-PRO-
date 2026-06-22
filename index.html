@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYRZA PRO</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МЫРЗА PRO</title>
+
+<style>
+body{
+ margin: 0;
+ height: 100vh;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+
+ background-image: url("Myrza\ pro.jpg");
+ background-size: cover;
+ background-position: center;
+}
+
+.box{
+    width:320px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+input,select,button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    box-sizing:border-box;
+}
+
+button{
+    background:black;
+    color:white;
+    border:none;
+    border-radius:8px;
+}
+
+span{
+
+    body{
+        background-size: cover;
+    background-image:url( "Myrza pro.jpg");
+   
+  
+   
+}
+
+    color: black;
+  padding: 8px;
+}
+</style>
+</head>
+<body>
+
+
+    
+<div class="box">
+
+<input type="text" id="name" placeholder="Ваше имя">
+
+<label for="master"> К кому вы хотели записаться</label>
+
+<select id="master" onchange="loadTimes()">
+    <option>Адилет</option>
+    <option>Марлис</option>
+    <option>Ибрахим</option>
+    <option>Файзуддин</option>
+</select>
+
+
+<select id="time">
+    <option>10:33</option>
+    <option>11:00</option>
+    <option>11:25</option>
+    <option>13:00</option>
+    <option>14:00</option>
+    <option>14:25</option>
+    <option>15:00</option>
+    <option>15:25</option>
+    <option>16:00</option>
+    <option>16:25</option>
+    <option>17:00</option>
+    <option>17:25</option>
+    <option>18:00</option>
+    <option>18:25</option>
+    <option>19:00</option>
+    <option>19:25</option>
+    <option>20:00</option>
+    <option>20:25</option>
+    <option>21:00</option>
+    <option>21:25</option>
+    
+</select>
+
+<button onclick="book()">Записаться</button>
+<p>После перехода в WhatsApp, пожалуйста, напишите время, на которое вы записались.</p>
+
+</div>
+
+<script>
+
+let today = new Date().toLocaleDateString();
+
+if(localStorage.getItem("date") !== today){
+    localStorage.clear();
+    localStorage.setItem("date", today);
+}
+
+function loadTimes(){
+
+    let master = document.getElementById("master").value;
+    let select = document.getElementById("time");
+
+    for(let i=0;i<select.options.length;i++){
+
+        let option = select.options[i];
+        option.disabled = false;
+
+        let key = master + "_" + option.value;
+
+        if(localStorage.getItem(key) === "busy"){
+            option.disabled = true;
+        }
+    }
+}
+
+function book(){
+
+    let name = document.getElementById("name").value;
+    let master = document.getElementById("master").value;
+    let time = document.getElementById("time").value;
+
+    if(name === ""){
+        alert("Введите имя");
+        return;
+    }
+
+    let key = master + "_" + time;
+
+    localStorage.setItem(key,"busy");
+
+    loadTimes();
+
+    alert(
+        "Запись успешна!\n\n" +
+        "Имя: " + name +
+        "\nМастер: " + master +
+        "\nВремя: " + time
+    );
+
+    window.open(
+     "https://chat.whatsapp.com/FRHWuNaxyWB76sexrifLAx"
+    );
+}
+
+loadTimes();
+
+</script>
+
+</body>
+</html>
+</body>
+</html>
